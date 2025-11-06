@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Portfolio | Modern Redesign</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --bg-color: #0d1117; /* Deep GitHub black */
+            --card-bg: #161b22; /* Slightly lighter card background */
+            --text-color: #e6edf3; /* Bright text for contrast */
+            --text-light: #8b949e; /* Muted secondary text */
+            --border-color: #30363d; /* Subtle borders */
+            --accent-color: #2f81f7; /* GitHub blue accent */
+            --glow-color: rgba(47, 129, 247, 0.2); /* Subtle glow */
+            --status-stable-bg: rgba(46, 160, 67, 0.15); /* Green badge background */
+            --status-stable-text: #2ea043; /* Green badge text */
+            --status-new-bg: rgba(255, 165, 0, 0.15); /* Orange for new version */
+            --status-new-text: #ffa500; /* Orange text */
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* Softer shadow */
+            --transition-speed: 0.2s; /* Faster transitions */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif; /* Modern, clean font */
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            padding: 8px;
+        }
+        
+        .main-content-wrapper {
+            background-color: var(--bg-color);
+            border-radius: 6px;
+            min-height: calc(100vh - 16px);
+        }
+        
+        .container {
+            max-width: 1280px; /* Wider container for modern screens */
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-color);
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        header p {
+            font-size: 1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 1rem auto;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .open-source-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--status-stable-bg);
+            color: var(--status-stable-text);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid var(--status-stable-text);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.6s ease both;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px var(--glow-color);
+            border-color: var(--accent-color);
+        }
+        
+        .project-card__image {
+            height: 140px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent-color);
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.8), rgba(13, 17, 23, 0.95));
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .project-card__content {
+            padding: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-card__title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.75rem; 
+        }
+        
+        .project-card__description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0.5rem 0 1rem;
+            flex-grow: 1;
+        }
+        
+        .project-card__link, .project-card__version-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color var(--transition-speed) ease;
+            margin-top: 0.5rem; 
+        }
+        
+        .project-card__link i, .project-card__version-link i {
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .project-card__link:hover, .project-card__version-link:hover { color: #ffffff; }
+        .project-card__link:hover i, .project-card__version-link:hover i { transform: translateX(3px); }
+
+        .project-card__date {
+            background-color: var(--status-stable-text);
+            color: var(--bg-color);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid var(--status-stable-text);
+        }
+        
+        .status-stable {
+            background-color: var(--status-stable-bg);
+            color: var(--status-stable-text);
+            border-color: var(--status-stable-text);
+        }
+        
+        .status-latest {
+            background-color: var(--status-new-bg);
+            color: var(--status-new-text);
+            border-color: var(--status-new-text);
+        }
+
+        .new-version-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.75rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 5px;
+            background-color: var(--status-stable-bg);
+            color: var(--status-stable-text);
+            border: 1px solid var(--status-stable-text);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease, transform var(--transition-speed) ease;
+            display: block; 
+            margin-bottom: 0.5rem;
+        }
+
+        .new-version-link:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .new-version-link.latest {
+            background-color: var(--status-new-bg);
+            color: var(--status-new-text);
+            border-color: var(--status-new-text);
+        }
+
+        .new-version-link.latest:hover {
+            background-color: var(--status-new-text);
+            color: var(--bg-color);
+        }
+        
+        .new-version-link:hover {
+            background-color: var(--status-stable-text);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- INLINE Language Breakdown Styles --- */
+        .inline-breakdown {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .inline-breakdown h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .inline-lang-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .inline-lang-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .inline-lang-color {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* --- Navigation & Menu Styles --- */
+        .projects-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .projects-header-container h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .projects-menu { position: relative; }
+
+        .menu-icon {
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1.4rem;
+            padding: 0.4rem;
+            border-radius: 50%;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        .menu-icon:hover {
+            background-color: var(--border-color);
+            color: var(--text-color);
+        }
+
+        .menu-dropdown {
+            display: none; 
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            min-width: 200px;
+            padding: 0.5rem 0;
+        }
+
+        .menu-dropdown a {
+            color: var(--text-color);
+            padding: 0.6rem 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            transition: background-color var(--transition-speed) ease;
+        }
+        
+        .menu-dropdown a svg, .menu-dropdown a i {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-light);
+            color: var(--text-light);
+        }
+
+        .menu-dropdown a:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+        .menu-dropdown a:hover svg, .menu-dropdown a:hover i {
+            fill: var(--bg-color);
+            color: var(--bg-color);
+        }
+
+        /* Behind the Code Styles */
+        #behind-the-code-page { display: none; }
+        
+        .btc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .back-to-portfolio-btn {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 0.5rem 1.2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color var(--transition-speed) ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .back-to-portfolio-btn:hover { background-color: #1f6feb; }
+        
+        .btc-header h2 { font-size: 1.8rem; }
+        
+        .btc-image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btc-gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-speed) ease;
+            cursor: pointer;
+        }
+        .btc-gallery-item img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px var(--glow-color);
+        }
+        
+        .btc-caption {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .made-possible-by {
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .made-possible-by > p {
+            margin: 0 0 1rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            justify-content: center;
+            border-radius: 6px;
+        }
+
+        /* FIX: Ensure the background image displays correctly */
+        .company-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #ffffff; /* Fallback white background */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 80%; /* Adjusted size to ensure full containment/visibility */
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-speed) ease;
+        }
+        .company-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .credit-line {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .credit-line a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-speed) ease;
+        }
+        .credit-line a:hover { color: var(--text-color); }
+
+        /* Lightbox Styles */
+        #image-lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        #image-lightbox.show {
+            display: flex;
+        }
+        #lightbox-img {
+            max-width: 95vw;
+            max-height: 95vh;
+            object-fit: contain;
+            animation: scaleUp 0.2s ease;
+            pointer-events: none;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            color: var(--text-color);
+            font-size: 2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color var(--transition-speed) ease;
+        }
+        .lightbox-close:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Keyframe Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleUp { from { transform: scale(0.95); } to { transform: scale(1); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .btc-image-gallery { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .container { padding: 1.5rem 1rem; }
+        }
+        @media (max-width: 500px) {
+            .btc-image-gallery { grid-template-columns: 1fr; }
+            .btc-gallery-item img { height: 180px; }
+            .logo-gallery { gap: 1rem; }
+            .project-card__image { height: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content-wrapper">
+        <div class="container">
+            <div id="portfolio-page">
+                <header>
+                    <h1>My Project Portfolio</h1>
+                    <p>A collection of innovative web applications showcasing diverse programming skills and creativity.</p>
+                    <div class="open-source-badge">
+                        <i class="fas fa-code-branch"></i> Open Source
+                    </div>
+                </header>
+                
+                <div class="projects-header-container">
+                    <h2>Projects</h2>
+                    <div class="projects-menu">
+                        <div class="menu-icon" id="menu-icon">
+                            <i class="fas fa-bars"></i>
+                        </div>
+                        <div class="menu-dropdown" id="menu-dropdown">
+                            <a href="https://www.coff.ee/Nor.me" target="_blank" rel="noopener noreferrer">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 19H20V17H4V19ZM4 15H20V5H16.75L14.75 3H9.25L7.25 5H4V15ZM6 7H18V13H6V7Z" fill="currentColor"/>
+                                </svg>                 
+                                <span>Buy me a coffee</span>
+                            </a>
+                            <a href="#" id="go-to-btc-page">
+                                <i class="fas fa-code"></i>
+                                <span>Behind the Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <main class="projects-grid">
+                    
+                    <div class="project-card" data-project-id="weather-radar">
+                        <div class="project-card__image"><i class="fas fa-cloud-sun"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">June 11, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">Weather Radar</h2>
+                            <p class="project-card__description">An interactive weather application that displays real-time weather data and forecasts.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-weather-radar">
+                                
+                            </div>
+                            
+                            <a href="https://hey210.github.io/PH/weather_radar.html" class="new-version-link" target="_blank" rel="noopener noreferrer">
+                                Old version: June 11, 2025 <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="https://norwell-official-profile-dev.github.io/WeatherRadarv2/PHRADARSEPT2.html" class="new-version-link" target="_blank" rel="noopener noreferrer">
+                                New version: Sept 5, 2025 (Stable) <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="https://official-norwell.github.io/Philippine-Weather-Map-v2/PhRadar.html" class="new-version-link latest" target="_blank" rel="noopener noreferrer">
+                                **Latest Radar:** Nov 6, 2025 (Latest) <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="https://official-norwell.github.io/Philippine-Weather-Map-v2/PhRadar.html" class="project-card__link" target="https://official-norwell.github.io/Philippine-Weather-Map-v2/PhRadar.html" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-project-id="age-calculator">
+                        <div class="project-card__image"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">June 11, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">Age Calculator</h2>
+                            <p class="project-card__description">Calculate exact age based on birthdate, providing years, months, and days with a clean interface.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-age-calculator">
+                                
+                            </div>
+
+                            <a href="https://hey210.github.io/Age-calculator-/AGECALCU2025.html" class="new-version-link" target="_blank" rel="noopener noreferrer">Old version: June 11, 2025 <i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://norwell-io.github.io/Age-calculator-/AGEcalculatorJUNE112025.html" class="new-version-link latest" target="_blank" rel="noopener noreferrer">New version available: June 11, 2025 (Latest) <i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://norwell-io.github.io/Age-calculator-/AGEcalculatorJUNE112025.html" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-project-id="notes-app">
+                        <div class="project-card__image"><i class="fas fa-sticky-note"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">Aug 17, 2024</span>
+                            </div>
+                            <h2 class="project-card__title">Notes App</h2>
+                            <p class="project-card__description">A simple yet powerful note-taking application with local storage to save and organize your thoughts.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-notes-app">
+                                
+                            </div>
+                            
+                            <a href="https://hey210.github.io/Notes/notes2025.html" class="project-card__link" target="_blank" rel="noopener noreferrer">View Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-project-id="text-analysis">
+                        <div class="project-card__image"><i class="fas fa-chart-bar"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">June 11, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">Text Analysis</h2>
+                            <p class="project-card__description">Analyze text to count words, characters, and provide readability metrics with a clean presentation.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-text-analysis">
+                                
+                            </div>
+                            
+                            <a href="https://norwell-io.github.io/TextAnalysis/TEXTanalysisJUNE112025" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-project-id="timer">
+                        <div class="project-card__image"><i class="fas fa-clock"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">June 11, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">Timer</h2>
+                            <p class="project-card__description">A versatile timer application with countdown and alarm functionalities in an easy-to-use interface.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-timer">
+                                
+                            </div>
+                            
+                            <a href="https://norwell-io.github.io/Timer/timerJUNE112025" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-project-id="number-guessing">
+                        <div class="project-card__image"><i class="fas fa-brain"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">June 16, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">Number Guessing</h2>
+                            <p class="project-card__description">An interactive game where players guess a randomly generated number with hints and score tracking.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-number-guessing">
+                                
+                            </div>
+                            
+                            <a href="https://norwell-io.github.io/GuessGame/GuessJUNE162025" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-project-id="unit-converter">
+                        <div class="project-card__image"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">June 11, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">Unit Converter</h2>
+                            <p class="project-card__description">Convert units of measurement including length, weight, volume, and temperature with precise calculations.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-unit-converter">
+                                
+                            </div>
+                            
+                            <a href="https://norwell-io.github.io/Converter/CONVERTJUNE112025" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-project-id="exif-data-viewer">
+                        <div class="project-card__image"><i class="fas fa-camera"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">June 11, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">EXIF Data Viewer</h2>
+                            <p class="project-card__description">View EXIF data from photos to show details like location, camera settings, and more.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-exif-data-viewer">
+                                
+                            </div>
+                            
+                            <a href="https://norwell-io.github.io/ExifViewer/exifdataJUNE112025" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                  
+                    <div class="project-card" data-project-id="ocr-converter">
+                        <div class="project-card__image"><i class="fas fa-file-image"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-latest">Latest</span>
+                                <span class="project-card__date">Sept 5, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">OCR Converter</h2>
+                            <p class="project-card__description">Convert images to text using optical character recognition with accurate and fast processing.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-ocr-converter">
+                                
+                            </div>
+                            
+                            <a href="https://norwell-official-profile-dev.github.io/Photo-to-Text-/OCRSEP5.html" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-project-id="math-challenge">
+                        <div class="project-card__image"><i class="fas fa-calculator"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-latest">Latest</span>
+                                <span class="project-card__date">Sept 5, 2025</span
+                            </div>
+                            <h2 class="project-card__title">Math Challenge Game</h2>
+                            <p class="project-card__description">Engage in a fun math game with multiple modes to test and improve your arithmetic skills.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-math-challenge">
+                                
+                            </div>
+                            
+                            <a href="https://norwell-official-profile-dev.github.io/Math-challenge/GameSept5.html" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-project-id="dice-roller">
+                        <div class="project-card__image"><i class="fas fa-dice"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-latest">Latest</span>
+                                <span class="project-card__date">Sept 5, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">Dice Roller</h2>
+                            <p class="project-card__description">A virtual dice roller for games, with customizable dice types and random results.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-dice-roller">
+                                
+                            </div>
+                            
+                            <a href="https://norwell-official-profile-dev.github.io/Virtual-Dice/RollDiceSEPT5.html" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                      <div class="project-card" data-project-id="photo-compressor">
+                        <div class="project-card__image"><i class="fas fa-compress-alt"></i></div>
+                        <div class="project-card__content">
+                            <div class="project-card__header">
+                                <span class="status-badge status-stable">Stable</span>
+                                <span class="project-card__date">Nov 6, 2025</span>
+                            </div>
+                            <h2 class="project-card__title">Photo Compressor</h2>
+                            <p class="project-card__description">A client-side image optimization tool that reduces file size (JPEG lossy compression) using a quality slider.</p>
+                            
+                            <div class="inline-breakdown" id="breakdown-photo-compressor">
+                                
+                            </div>
+                            
+                            <a href="https://official-norwell.github.io/photo-compressor/Photocompressor.html" class="project-card__link" target="_blank" rel="noopener noreferrer">View Latest Project <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </main>
+                
+                <footer>
+                    <div class="social-links">
+                        <a href="https://github.com/hey210" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:kael.official20@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
+                    </div>
+                    <p>Designed and developed with <i class="fas fa-heart" style="color: #ff4757;"></i> by Norwell</p>
+                    <p>© 2025. All rights reserved.</p>
+                </footer>
+            </div>
+            
+            <div id="project-details-page" style="display: none;"></div>
+            
+            <div id="behind-the-code-page">
+                <div class="btc-header">
+                    <h2>Behind the Code</h2>
+                    <button class="back-to-portfolio-btn" id="back-to-portfolio-btn-btc">
+                        <i class="fas fa-arrow-left"></i> Back to Portfolio
+                    </button>
+                </div>
+                <div class="btc-image-gallery">
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/HDZJZ1XY/IMG-20250905-193659.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/VWqt2cK3/Screenshot-2025-06-16-07-11-02-78-e28a3578e21df294109c9d5e8b6fe6fc.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/cSyvSfpq/Screenshot-2025-06-16-07-10-35-33-e28a3578e21df294109c9d5e8b6fe6fc.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/4nDwCSh9/IMG-20250905-193651.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/Tqhs80sx/Screenshot-2025-06-16-07-10-23-61-e28a3578e21df294109c9d5e8b6fe6fc.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/tMLZLSvW/Screenshot-2025-06-16-07-08-15-65-40deb401b9ffe8e1df2f1cc5ba480b12.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/SwnqbbH0/Screenshot-2025-06-16-08-46-47-46-e28a3578e21df294109c9d5e8b6fe6fc.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/ksVYrv1h/Screenshot-2025-06-16-08-46-33-84-e28a3578e21df294109c9d5e8b6fe6fc.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/FLw7m1Xj/Screenshot-2025-06-16-08-46-11-75-e28a3578e21df294109c9d5e8b6fe6fc.jpg" alt="Project screenshot"></div>
+                    <div class="btc-gallery-item"><img src="https://i.ibb.co/sdwmNXXb/IMG-20250905-193719.jpg" alt="Project screenshot"></div>
+                </div>
+                <div class="btc-gallery-item"><img src="https://i.ibb.co/sZryVGV/IMG-20250905-193710.jpg" alt="Project screenshot"></div>
+
+                <p class="btc-caption">
+                 "If debugging is the process of removing bugs, then programming must be the process of putting them in." by Sam Redwine. "
+                </p>
+
+                <div class="made-possible-by">
+                    <p>Projects made possible by the following</p>
+                    <div class="logo-gallery">
+                        <div class="company-logo" style="background-image: url('https://i.ibb.co/XfLt9gRp/download.png');" role="img" aria-label="Google Studio"></div>
+                        <div class="company-logo" style="background-image: url('https://i.ibb.co/nsMRbp1v/download-1.png');" role="img" aria-label="Claude AI"></div>
+                        <div class="company-logo" style="background-image: url('https://i.ibb.co/jvBGwgCb/images.png');" role="img" aria-label="ChatGPT"></div>
+                        <div class="company-logo" style="background-image: url('https://i.ibb.co/CpzRqKXW/download-2.png');" role="img" aria-label="Treb Edit"></div>
+                        <div class="company-logo" style="background-image: url('https://i.ibb.co/h1gmdn9S/download-3.png');" role="img" aria-label="GitHub"></div>
+                        <div class="company-logo" style="background-image: url('https://i.ibb.co/bMQ54Y96/download.png');" role="img" aria-label="Grok"></div>                      
+                    </div>
+                    <p class="credit-line">Bringing ideas to life by <a href="#" target="_blank" rel="noopener noreferrer">NORWELL</a></p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div id="image-lightbox">
+        <span class="lightbox-close">×</span>
+        <img id="lightbox-img">
+    </div>
+
+    <script>
+    // Project Data for the Inline Breakdown
+    const projectData = {
+        'weather-radar': {
+            languages: [
+                { name: 'HTML', percentage: 30, color: '#e34c26' },
+                { name: 'JavaScript', percentage: 50, color: '#f1e05a' },
+                { name: 'CSS', percentage: 20, color: '#563d7c' }
+            ]
+        },
+        'age-calculator': {
+            languages: [
+                { name: 'JavaScript', percentage: 65, color: '#f1e05a' },
+                { name: 'HTML', percentage: 25, color: '#e34c26' },
+                { name: 'CSS', percentage: 10, color: '#563d7c' }
+            ]
+        },
+        'notes-app': {
+            languages: [
+                { name: 'HTML', percentage: 30, color: '#e34c26' },
+                { name: 'CSS', percentage: 20, color: '#563d7c' },
+                { name: 'JavaScript', percentage: 50, color: '#f1e05a' }
+            ]
+        },
+        'text-analysis': {
+            languages: [
+                { name: 'JavaScript', percentage: 80, color: '#f1e05a' },
+                { name: 'HTML', percentage: 10, color: '#e34c26' },
+                { name: 'CSS', percentage: 10, color: '#563d7c' }
+            ]
+        },
+        'timer': {
+            languages: [
+                { name: 'JavaScript', percentage: 90, color: '#f1e05a' },
+                { name: 'HTML', percentage: 5, color: '#e34c26' },
+                { name: 'CSS', percentage: 5, color: '#563d7c' }
+            ]
+        },
+        'number-guessing': {
+            languages: [
+                { name: 'JavaScript', percentage: 70, color: '#f1e05a' },
+                { name: 'HTML', percentage: 20, color: '#e34c26' },
+                { name: 'CSS', percentage: 10, color: '#563d7c' }
+            ]
+        },
+        'unit-converter': {
+            languages: [
+                { name: 'JavaScript', percentage: 60, color: '#f1e05a' },
+                { name: 'HTML', percentage: 30, color: '#e34c26' },
+                { name: 'CSS', percentage: 10, color: '#563d7c' }
+            ]
+        },
+        'exif-data-viewer': {
+            languages: [
+                { name: 'JavaScript', percentage: 75, color: '#f1e05a' },
+                { name: 'HTML', percentage: 15, color: '#e34c26' },
+                { name: 'CSS', percentage: 10, color: '#563d7c' }
+            ]
+        },
+        // ADDED NEW PROJECT DATA HERE
+        'photo-compressor': {
+            languages: [
+                { name: 'JavaScript', percentage: 65, color: '#f1e05a' },
+                { name: 'HTML', percentage: 25, color: '#e34c26' },
+                { name: 'CSS', percentage: 10, color: '#563d7c' }
+            ]
+        },
+        'ocr-converter': {
+            languages: [
+                { name: 'JavaScript', percentage: 85, color: '#f1e05a' },
+                { name: 'HTML', percentage: 10, color: '#e34c26' },
+                { name: 'CSS', percentage: 5, color: '#563d7c' }
+            ]
+        },
+        'math-challenge': {
+            languages: [
+                { name: 'JavaScript', percentage: 70, color: '#f1e05a' },
+                { name: 'HTML', percentage: 20, color: '#e34c26' },
+                { name: 'CSS', percentage: 10, color: '#563d7c' }
+            ]
+        },
+        'dice-roller': {
+            languages: [
+                { name: 'JavaScript', percentage: 80, color: '#f1e05a' },
+                { name: 'HTML', percentage: 10, color: '#e34c26' },
+                { name: 'CSS', percentage: 10, color: '#563d7c' }
+            ]
+        }
+    };
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const portfolioPage = document.getElementById('portfolio-page');
+        const btcPage = document.getElementById('behind-the-code-page');
+        const goToBtcBtn = document.getElementById('go-to-btc-page');
+        const backToPortfolioBtnBtc = document.getElementById('back-to-portfolio-btn-btc');
+        const menuIcon = document.getElementById('menu-icon');
+        const menuDropdown = document.getElementById('menu-dropdown');
+        const galleryImages = document.querySelectorAll('.btc-gallery-item img');
+
+        // --- Navigation Functions ---
+        const showPage = (pageToShow) => {
+            portfolioPage.style.display = 'none';
+            btcPage.style.display = 'none';
+            
+            if (pageToShow === 'portfolio') {
+                portfolioPage.style.display = 'block';
+            } else if (pageToShow === 'btc') {
+                btcPage.style.display = 'block';
+            }
+            window.scrollTo(0, 0);
+        };
+        
+        // Ensure we start on the portfolio page
+        showPage('portfolio');
+
+
+        // --- INLINE LANGUAGE RENDERING FUNCTION ---
+        const renderInlineBreakdown = (projectId) => {
+            const data = projectData[projectId];
+            const container = document.getElementById(`breakdown-${projectId}`);
+            
+            if (!data || !container) return;
+
+            let listHtml = '<ul class="inline-lang-list">';
+            data.languages.forEach(lang => {
+                listHtml += `
+                    <li class="inline-lang-item">
+                        <span class="inline-lang-color" style="background-color: ${lang.color};"></span>
+                        ${lang.name} <strong style="color: var(--text-color);">${lang.percentage}%</strong>
+                    </li>
+                `;
+            });
+            listHtml += '</ul>';
+
+            container.innerHTML = `
+                <h4>Language Breakdown:</h4>
+                ${listHtml}
+            `;
+        };
+        
+        // --- Loop through all project IDs and render the breakdown ---
+        document.querySelectorAll('.project-card').forEach(card => {
+            const projectId = card.getAttribute('data-project-id');
+            if (projectId) {
+                renderInlineBreakdown(projectId);
+            }
+        });
+        
+        // --- Event Listeners ---
+        menuIcon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menuDropdown.style.display = menuDropdown.style.display === 'block' ? 'none' : 'block'; 
+        });
+
+        window.addEventListener('click', () => {
+            if (menuDropdown.style.display === 'block') {
+                menuDropdown.style.display = 'none';
+            }
+        });
+
+        goToBtcBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            menuDropdown.style.display = 'none'; // Close menu
+            showPage('btc');
+        });
+
+        backToPortfolioBtnBtc.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('portfolio');
+        });
+
+        // --- Lightbox Code (Same as before) ---
+        const lightbox = document.getElementById('image-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+
+        const openLightbox = (imgSrc) => {
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        };
+
+        galleryImages.forEach(img => {
+            img.addEventListener('click', () => {
+                openLightbox(img.src);
+            });
+            img.addEventListener('contextmenu', e => e.preventDefault());
+        });
+
+        lightboxImg.addEventListener('contextmenu', e => e.preventDefault());
+
+        closeBtn.addEventListener('click', closeLightbox);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('show')) {
+                closeLightbox();
+            }
+        });
+    });
+    </script>
+</body>
+</html>
